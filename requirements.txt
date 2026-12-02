@@ -1,6 +1,7 @@
 langgraph
-chromadb
+chromadb>=1.0.10
 sympy
 google-genai
 gigachat
 python-dotenv
+sentence-transformers
