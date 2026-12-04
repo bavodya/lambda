@@ -4,17 +4,16 @@ from typing import TypedDict
 class TutorState(TypedDict, total=False):
     task: str
     steps: list[str]
-
     error_step: int | None
     error_type: str | None
-
     retrieved: list[dict]
-
     hint: str
     hint_level: int
+    verification: dict
+    known_answer: str | None
 
 
-def make_initial_state(task: str, steps: list[str]) -> TutorState:
+def make_initial_state(task: str, steps: list[str], known_answer: str | None = None) -> TutorState:
     return {
         "task": task,
         "steps": steps,
@@ -23,4 +22,6 @@ def make_initial_state(task: str, steps: list[str]) -> TutorState:
         "retrieved": [],
         "hint": "",
         "hint_level": 0,
+        "verification": {},
+        "known_answer": known_answer,
     }
