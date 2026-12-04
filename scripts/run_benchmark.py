@@ -102,7 +102,8 @@ def run_benchmark(dataset_path: str = "data/dataset.json", output_path: str = "r
             "error_type": None,
             "retrieved": [],
             "hint": "",
-            "hint_level": 1
+            "hint_level": 1,
+            "known_answer": task.get("correct_answer")
         }
 
         try:
