@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock
 
-from lambda_tutor.demo import MAX_CHARS, get_feedback
+from lambda_tutor.demo import CUSTOM_TASK, MAX_CHARS, get_feedback
 
 
 class DemoAdapterTest(unittest.TestCase):
@@ -44,3 +44,21 @@ class DemoAdapterTest(unittest.TestCase):
         feedback = get_feedback(self.task, "x = 4", invoke)
         self.assertIn("service_error", feedback)
         self.assertNotIn("private provider diagnostics", feedback["service_error"])
+
+    def test_custom_equation_preserves_requested_level(self):
+        invoke = Mock(return_value={
+            "error_type": "arithmetic", "error_step": 1, "hint": "Проверь вычитание."
+        })
+        get_feedback(CUSTOM_TASK, "x = 5", invoke, custom_task="3x = 12", hint_level=3)
+        state, = invoke.call_args.args
+        self.assertEqual(state["task"], "3x = 12")
+        self.assertIsNone(state["known_answer"])
+        self.assertEqual(state["hint_level"], 3)
+
+    def test_invalid_custom_equation_does_not_call_graph(self):
+        invoke = Mock()
+        for task in ("", "x", "x = 2 = 3", "x.y = 2", "x = 2\nx = 3"):
+            with self.subTest(task=task):
+                feedback = get_feedback(CUSTOM_TASK, "x = 2", invoke, custom_task=task)
+                self.assertIn("input_error", feedback)
+        invoke.assert_not_called()

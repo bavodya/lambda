@@ -2,6 +2,7 @@ langgraph
 chromadb>=1.0.10
 sympy
 google-genai
+httpx
 gigachat
 python-dotenv
 sentence-transformers

@@ -6,6 +6,7 @@ from lambda_tutor.state import TutorState, make_initial_state
 MAX_CHARS = 1200
 MAX_STEPS = 12
 MAX_STEP_CHARS = 100
+CUSTOM_TASK = "Своё уравнение"
 
 TASKS = {
     "Линейное уравнение": ("2x + 3 = 11", "x = 4"),
@@ -20,13 +21,27 @@ ERROR_LABELS = {
 }
 
 
+def math_notation(text: str) -> bool:
+    simple = re.sub(r"(?<=[x)])\^[234](?![0-9.])", "", text)
+    return "**" not in text and bool(re.fullmatch(r"[0-9x+*/()=.,;<> \t-]+", simple))
+
+
+def solution_steps(raw_steps: str) -> list[str]:
+    return [line.strip() for line in raw_steps.splitlines() if line.strip()]
+
+
 def get_feedback(
-    task_name: str, raw_steps: str, invoke: Callable[[TutorState], TutorState]
+    task_name: str,
+    raw_steps: str,
+    invoke: Callable[[TutorState], TutorState],
+    *,
+    hint_level: int = 1,
+    custom_task: str = "",
 ) -> dict:
     if len(raw_steps) > MAX_CHARS:
         return {"input_error": f"Введите не больше {MAX_CHARS} символов."}
 
-    steps = [line.strip() for line in raw_steps.splitlines() if line.strip()]
+    steps = solution_steps(raw_steps)
     if not steps:
         return {"input_error": "Введите хотя бы один шаг решения."}
     if len(steps) > MAX_STEPS or any(len(step) > MAX_STEP_CHARS for step in steps):
@@ -35,13 +50,28 @@ def get_feedback(
     # The verifier uses SymPy's string parser. Limit browser input to
     # numeric notation and one variable, with bounded polynomial powers.
     for step in steps:
-        simple = re.sub(r"(?<=[x)])\^[234](?![0-9.])", "", step)
-        if "**" in step or not re.fullmatch(r"[0-9x+*/()=.,;<> \t-]+", simple):
+        if not math_notation(step):
             return {"input_error": "Используйте числа, переменную x и математические знаки. Степени записывайте как x^2, x^3 или x^4."}
 
-    task, answer = TASKS[task_name]
+    if task_name == CUSTOM_TASK:
+        task, answer = custom_task.strip(), None
+        sides = task.split("=")
+        if (
+            len(task) > MAX_STEP_CHARS
+            or len(sides) != 2
+            or any(not side.strip() for side in sides)
+            or "x" not in task
+            or any(char in task for char in ",;<>")
+            or not math_notation(task)
+        ):
+            return {"input_error": "Введите уравнение с x и одним знаком равенства, до 100 символов."}
+    else:
+        task, answer = TASKS[task_name]
+
+    initial = make_initial_state(task, steps, known_answer=answer)
+    initial["hint_level"] = hint_level
     try:
-        result = invoke(make_initial_state(task, steps, known_answer=answer))
+        result = invoke(initial)
     except Exception:
         return {"service_error": "Не удалось получить подсказку. Проверьте настройки модели и повторите попытку."}
 
