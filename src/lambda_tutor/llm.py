@@ -21,6 +21,6 @@ def call_llm(prompt, fast=False, retries=3):
         except Exception as e:
             last_error = e
             wait = 5 * (attempt + 1)
-            print(f"  LLM недоступна ({e}), повтор через {wait} с...")
+            print(f"  LLM недоступна, повтор через {wait} с...")
             time.sleep(wait)
     raise last_error
