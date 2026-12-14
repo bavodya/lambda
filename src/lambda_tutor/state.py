@@ -1,6 +1,11 @@
 from typing import TypedDict
 
 
+class PracticeTask(TypedDict):
+    task: str
+    correct_answer: str
+
+
 class TutorState(TypedDict, total=False):
     task: str
     steps: list[str]
@@ -11,6 +16,9 @@ class TutorState(TypedDict, total=False):
     hint_level: int
     verification: dict
     known_answer: str | None
+    previous_error_type: str | None
+    practice_task: PracticeTask
+    practice_unavailable: bool
 
 
 def make_initial_state(task: str, steps: list[str], known_answer: str | None = None) -> TutorState:

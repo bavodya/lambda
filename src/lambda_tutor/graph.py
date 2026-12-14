@@ -4,6 +4,7 @@ from lambda_tutor.state import TutorState
 from lambda_tutor.agents.diagnostic import diagnose
 from lambda_tutor.agents.methodist import retrieve
 from lambda_tutor.agents.tutor import tutor
+from lambda_tutor.generator import SUPPORTED_ERROR_TYPES, generate_task
 from lambda_tutor.verifier import check_step_equivalence, check_root, hint_leaks_answer, parse_expr
 
 SAFE_FALLBACK_HINT = "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось."
@@ -70,6 +71,34 @@ def guard_hint_node(state: TutorState) -> dict:
     return {"verification": verification}
 
 
+def practice_route(state: TutorState) -> str:
+    if state.get("error_type") == "none" and state.get("previous_error_type") in SUPPORTED_ERROR_TYPES:
+        return "generate_practice"
+    return END
+
+
+def generate_practice_node(state: TutorState) -> dict:
+    steps = state.get("steps", [])
+    if not steps:
+        return {}
+    # Finite answer sets can be compared directly. For an interval answer,
+    # compare the final inequality with the original problem instead.
+    reference = state.get("known_answer") or state["task"]
+    if reference.startswith(("(", "[")) and ";" in reference:
+        reference = state["task"]
+    try:
+        confirmed = check_step_equivalence(reference, steps[-1]).get("equivalent") is True
+    except (AttributeError, TypeError, ValueError, SyntaxError, ZeroDivisionError):
+        confirmed = False
+    if not confirmed:
+        return {}
+
+    result = generate_task(state["previous_error_type"])
+    if "error" in result:
+        return {"practice_unavailable": True}
+    return {"practice_task": result}
+
+
 def build_graph():
     graph = StateGraph(TutorState)
 
@@ -78,12 +107,16 @@ def build_graph():
     graph.add_node("retrieve", retrieve_node)
     graph.add_node("tutor", tutor_node)
     graph.add_node("guard_hint", guard_hint_node)
+    graph.add_node("generate_practice", generate_practice_node)
 
     graph.set_entry_point("diagnose")
     graph.add_edge("diagnose", "verify_diagnosis")
     graph.add_edge("verify_diagnosis", "retrieve")
     graph.add_edge("retrieve", "tutor")
     graph.add_edge("tutor", "guard_hint")
-    graph.add_edge("guard_hint", END)
+    graph.add_conditional_edges(
+        "guard_hint", practice_route, {"generate_practice": "generate_practice", END: END}
+    )
+    graph.add_edge("generate_practice", END)
 
     return graph.compile()

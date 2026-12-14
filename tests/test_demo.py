@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock
 
-from lambda_tutor.demo import CUSTOM_TASK, MAX_CHARS, get_feedback
+from lambda_tutor.demo import CUSTOM_TASK, MAX_CHARS, PRACTICE_TASK, get_feedback
 
 
 class DemoAdapterTest(unittest.TestCase):
@@ -62,3 +62,16 @@ class DemoAdapterTest(unittest.TestCase):
                 feedback = get_feedback(CUSTOM_TASK, "x = 2", invoke, custom_task=task)
                 self.assertIn("input_error", feedback)
         invoke.assert_not_called()
+
+    def test_practice_task_passes_known_answer_and_previous_error(self):
+        practice = {"task": "Решите уравнение: sqrt(x + 2) = x", "correct_answer": "2"}
+        invoke = Mock(return_value={"error_type": "none", "hint": "Проверь подстановкой."})
+        feedback = get_feedback(
+            PRACTICE_TASK, "sqrt(x + 2) = x\nx = 2", invoke,
+            practice_task=practice, previous_error_type="non_equivalent",
+        )
+        state, = invoke.call_args.args
+        self.assertEqual(state["task"], practice["task"])
+        self.assertEqual(state["known_answer"], "2")
+        self.assertEqual(state["previous_error_type"], "non_equivalent")
+        self.assertEqual(feedback["error_type"], "none")
