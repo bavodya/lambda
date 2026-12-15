@@ -223,5 +223,6 @@ __marimo__/
 chroma_db/
 results/*
 !results/metrics.json
+!results/comparison_50.json
 .vscode/
 .idea/

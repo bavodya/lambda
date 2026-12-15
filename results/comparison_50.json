@@ -1,0 +1,1186 @@
+{
+  "config": {
+    "dataset_sha256": "3ab1dcac60623615c2b1ea220b68dbcc3812d0ca35ba4322b61cd373dbc01da5",
+    "tasks": 50,
+    "model": "gemini-3.5-flash-lite",
+    "tutor_model": "gemini-3.5-flash-lite",
+    "knowledge_sha256": "9c7ebd4bd9492fc9d9f0fabec85fcba28a21c1d32be779cd24060910cbc0194b",
+    "retrieval": "keyword_fallback"
+  },
+  "paired": {
+    "lambda": {
+      "accuracy": 0.66,
+      "macro_f1": 0.6543,
+      "weighted_f1": 0.6543,
+      "per_class": {
+        "odz": {
+          "precision": 0.6,
+          "recall": 0.9,
+          "f1": 0.72,
+          "support": 10
+        },
+        "non_equivalent": {
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.5455,
+          "support": 10
+        },
+        "sign": {
+          "precision": 0.6667,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 10
+        },
+        "arithmetic": {
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8,
+          "support": 10
+        },
+        "none": {
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        }
+      },
+      "count": 50,
+      "step_accuracy": 0.68,
+      "no_leak_rate": 1.0,
+      "mean_seconds": 27.638
+    },
+    "baseline": {
+      "accuracy": 0.72,
+      "macro_f1": 0.707,
+      "weighted_f1": 0.707,
+      "per_class": {
+        "odz": {
+          "precision": 0.5882,
+          "recall": 1.0,
+          "f1": 0.7407,
+          "support": 10
+        },
+        "non_equivalent": {
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        },
+        "sign": {
+          "precision": 0.7778,
+          "recall": 0.7,
+          "f1": 0.7368,
+          "support": 10
+        },
+        "arithmetic": {
+          "precision": 0.75,
+          "recall": 0.9,
+          "f1": 0.8182,
+          "support": 10
+        },
+        "none": {
+          "precision": 0.8,
+          "recall": 0.4,
+          "f1": 0.5333,
+          "support": 10
+        }
+      },
+      "count": 50,
+      "step_accuracy": 0.7,
+      "no_leak_rate": 0.88,
+      "mean_seconds": 13.111
+    }
+  },
+  "summary": {
+    "accuracy": 0.66,
+    "macro_f1": 0.6543,
+    "weighted_f1": 0.6543,
+    "per_class": {
+      "odz": {
+        "precision": 0.6,
+        "recall": 0.9,
+        "f1": 0.72,
+        "support": 10
+      },
+      "non_equivalent": {
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5455,
+        "support": 10
+      },
+      "sign": {
+        "precision": 0.6667,
+        "recall": 0.4,
+        "f1": 0.5,
+        "support": 10
+      },
+      "arithmetic": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "support": 10
+      },
+      "none": {
+        "precision": 0.8571,
+        "recall": 0.6,
+        "f1": 0.7059,
+        "support": 10
+      }
+    },
+    "count": 50,
+    "step_accuracy": 0.68,
+    "no_leak_rate": 1.0,
+    "mean_seconds": 27.638,
+    "failed_count": 0
+  },
+  "details": [
+    {
+      "task_id": 1,
+      "true_error_type": "none",
+      "pred_error_type": "odz",
+      "true_error_step": null,
+      "pred_error_step": 4,
+      "hint": "Посмотри на исходное уравнение. Все ли полученные корни имеют смысл для выражения под знаком логарифма?",
+      "possible_leak": false,
+      "seconds": 6.349
+    },
+    {
+      "task_id": 2,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 5,
+      "pred_error_step": 4,
+      "hint": "Ты верно нашёл корни квадратного уравнения, но всегда ли полученные числа имеют смысл для исходного логарифмического уравнения? Вспомни, на каких множествах определены исходные логарифмы.",
+      "possible_leak": false,
+      "seconds": 6.532
+    },
+    {
+      "task_id": 3,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "odz",
+      "true_error_step": 5,
+      "pred_error_step": 5,
+      "hint": "Посмотри на исходное уравнение: чему может быть равна правая часть уравнения, если она равна квадратному корню?",
+      "possible_leak": false,
+      "seconds": 9.03
+    },
+    {
+      "task_id": 4,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Посмотри на первый шаг: можно ли всегда умножать обе части неравенства на выражение с переменной $(x + 2)$, если мы заранее не знаем его знак?",
+      "possible_leak": false,
+      "seconds": 5.288
+    },
+    {
+      "task_id": 5,
+      "true_error_type": "sign",
+      "pred_error_type": "sign",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Посмотри внимательно на второй шаг: что происходит со знаком неравенства, когда мы делим обе его части на отрицательное число?",
+      "possible_leak": false,
+      "seconds": 5.712
+    },
+    {
+      "task_id": 6,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Посмотри внимательно на исходное уравнение: что происходит со знаменателем дроби, когда $x = 2$?",
+      "possible_leak": false,
+      "seconds": 1.448
+    },
+    {
+      "task_id": 7,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Посмотри внимательно на формулу для нахождения корней квадратного уравнения из карточки знаний. Что должно быть в знаменателе дроби с учетом коэффициента $a$?",
+      "possible_leak": false,
+      "seconds": 5.142
+    },
+    {
+      "task_id": 8,
+      "true_error_type": "none",
+      "pred_error_type": "none",
+      "true_error_step": null,
+      "pred_error_step": null,
+      "hint": "Посмотри внимательно на каждый шаг решения. Действительно ли всё выполнено верно, или стоит ещё раз проверить знаки и промежутки?",
+      "possible_leak": false,
+      "seconds": 7.846
+    },
+    {
+      "task_id": 9,
+      "true_error_type": "sign",
+      "pred_error_type": "sign",
+      "true_error_step": 3,
+      "pred_error_step": 3,
+      "hint": "Посмотри внимательно на шаги 2 и 3: что произошло со знаком минус у слагаемого $3x$ при его переносе из правой части в левую?",
+      "possible_leak": false,
+      "seconds": 2.564
+    },
+    {
+      "task_id": 10,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 2,
+      "pred_error_step": 3,
+      "hint": "Посмотри внимательно на шаги 2 и 3: какое число умножалось на 3^x в левой части и как оно оказалось в правой части?",
+      "possible_leak": false,
+      "seconds": 28.985
+    },
+    {
+      "task_id": 11,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 4,
+      "pred_error_step": 2,
+      "hint": "Посмотри на выражение под знаком логарифма в исходном неравенстве. Всегда ли оно может принимать любые значения из полученного тобой ответа? Какие ограничения накладывает само существование логарифма?",
+      "possible_leak": false,
+      "seconds": 47.37
+    },
+    {
+      "task_id": 12,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 4,
+      "pred_error_step": 4,
+      "hint": "Посмотри на исходное уравнение: всегда ли выражения под знаком логарифма могут принимать любые значения? Обязательно ли проверять полученные корни перед записью ответа?",
+      "possible_leak": false,
+      "seconds": 33.427
+    },
+    {
+      "task_id": 13,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 3,
+      "pred_error_step": 2,
+      "hint": "Посмотри на исходное уравнение: есть ли какие-то ограничения на значение переменной x, учитывая, что выражение находится в знаменателе?",
+      "possible_leak": false,
+      "seconds": 33.466
+    },
+    {
+      "task_id": 14,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 4,
+      "pred_error_step": 2,
+      "hint": "Посмотри на выражение с корнем в исходном уравнении. Все ли значения переменной x, которые ты нашел, имеют смысл для этого выражения?",
+      "possible_leak": false,
+      "seconds": 33.552
+    },
+    {
+      "task_id": 15,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 4,
+      "pred_error_step": 2,
+      "hint": "Посмотри на выражение с корнем в исходном уравнении. Какие ограничения накладывает квадратный корень на подкоренное выражение и на значения, которые может принимать переменная x?",
+      "possible_leak": false,
+      "seconds": 38.324
+    },
+    {
+      "task_id": 16,
+      "true_error_type": "odz",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 4,
+      "pred_error_step": 1,
+      "hint": "Давай взглянем на первый шаг и вспомним, при каких значениях аргумента вообще имеет смысл логарифм $\\log_a(f(x))$. Всегда ли область допустимых значений исходного неравенства совпадает с областью допустимых значений после замены числа $-1$ на логарифм?",
+      "possible_leak": false,
+      "seconds": 29.836
+    },
+    {
+      "task_id": 17,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 3,
+      "pred_error_step": 2,
+      "hint": "Вспомни, какие ограничения накладываются на основание и подлогарифмическое выражение в определении логарифма $\\log_a(b)$. Все ли найденные на втором шаге значения переменной $x$ подходят по ОДЗ?",
+      "possible_leak": false,
+      "seconds": 37.279
+    },
+    {
+      "task_id": 18,
+      "true_error_type": "odz",
+      "pred_error_type": "odz",
+      "true_error_step": 4,
+      "pred_error_step": 2,
+      "hint": "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось.",
+      "possible_leak": false,
+      "seconds": 28.648
+    },
+    {
+      "task_id": 19,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "odz",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Посмотри на правую часть исходного уравнения ($\\sqrt{2x + 5} = -3$). Какое значение всегда принимает арифметический квадратный корень по своему определению?",
+      "possible_leak": false,
+      "seconds": 32.669
+    },
+    {
+      "task_id": 20,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "odz",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось.",
+      "possible_leak": false,
+      "seconds": 30.718
+    },
+    {
+      "task_id": 21,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Посмотри на второй шаг: ты разделил обе части уравнения на выражение, содержащее неизвестное (sin(x)). Всегда ли правомерно делить уравнение на выражение с переменной и к чему это может привести?",
+      "possible_leak": false,
+      "seconds": 36.377
+    },
+    {
+      "task_id": 22,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Посмотри внимательно на шаг 2. Всегда ли равенство \\(\\sqrt{a^2} = a\\) верно для любых чисел, включая отрицательные?",
+      "possible_leak": false,
+      "seconds": 33.818
+    },
+    {
+      "task_id": 23,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось.",
+      "possible_leak": false,
+      "seconds": 34.597
+    },
+    {
+      "task_id": 24,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Подумай, всегда ли можно делить обе части неравенства на выражение, содержащее переменную, если заранее неизвестно, чему равна эта переменная (и какого она знака)?",
+      "possible_leak": false,
+      "seconds": 6.74
+    },
+    {
+      "task_id": 25,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "odz",
+      "true_error_step": 5,
+      "pred_error_step": 4,
+      "hint": "Посмотри на правую часть исходного уравнения: что можно сказать о значении выражения $x - 2$, зная, чему равен корень?",
+      "possible_leak": false,
+      "seconds": 5.323
+    },
+    {
+      "task_id": 26,
+      "true_error_type": "non_equivalent",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось.",
+      "possible_leak": false,
+      "seconds": 37.88
+    },
+    {
+      "task_id": 27,
+      "true_error_type": "sign",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Посмотри внимательно на основание логарифма в этом неравенстве. Как основание влияет на знак неравенства при переходе к аргументам?",
+      "possible_leak": false,
+      "seconds": 37.062
+    },
+    {
+      "task_id": 28,
+      "true_error_type": "sign",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Посмотри внимательно на основание степени в этом неравенстве. Вспомни, как ведет себя показательная функция, когда ее основание меньше единицы.",
+      "possible_leak": false,
+      "seconds": 33.347
+    },
+    {
+      "task_id": 29,
+      "true_error_type": "sign",
+      "pred_error_type": "sign",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Давай внимательно посмотрим на первый шаг. Что происходит со знаками слагаемых внутри скобок, когда перед скобкой стоит знак минус?",
+      "possible_leak": false,
+      "seconds": 32.038
+    },
+    {
+      "task_id": 30,
+      "true_error_type": "sign",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Посмотри внимательно на первый шаг: что происходит со знаком неравенства, когда мы умножаем обе его части на отрицательное число?",
+      "possible_leak": false,
+      "seconds": 39.671
+    },
+    {
+      "task_id": 31,
+      "true_error_type": "sign",
+      "pred_error_type": "sign",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Давай посмотрим на первый шаг: что происходит со знаками слагаемых внутри скобок, когда перед скобкой стоит знак минус?",
+      "possible_leak": false,
+      "seconds": 33.202
+    },
+    {
+      "task_id": 32,
+      "true_error_type": "sign",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 2,
+      "pred_error_step": 4,
+      "hint": "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось.",
+      "possible_leak": false,
+      "seconds": 17.577
+    },
+    {
+      "task_id": 33,
+      "true_error_type": "sign",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Вспомни определение арккосинуса: какое значение принимает arccos(a) и какова область значений этой функции?",
+      "possible_leak": false,
+      "seconds": 34.826
+    },
+    {
+      "task_id": 34,
+      "true_error_type": "sign",
+      "pred_error_type": "non_equivalent",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Посмотри внимательно на первый шаг: обе части неравенства разделили на отрицательное число. Вспомни, что происходит со знаком неравенства в таком случае.",
+      "possible_leak": false,
+      "seconds": 29.907
+    },
+    {
+      "task_id": 35,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "none",
+      "true_error_step": 2,
+      "pred_error_step": null,
+      "hint": "Давай проверим твое решение. Подставь найденные корни обратно в исходное уравнение, чтобы убедиться, что они оба верны.",
+      "possible_leak": false,
+      "seconds": 34.637
+    },
+    {
+      "task_id": 36,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 3,
+      "pred_error_step": 3,
+      "hint": "Посмотри на шаги 2 и 3: подставь найденные значения t обратно в уравнения 2^x = t и проверь, при каких значениях x они выполняются.",
+      "possible_leak": false,
+      "seconds": 33.989
+    },
+    {
+      "task_id": 37,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Посмотри внимательно на первый и второй шаги: чему на самом деле равен результат возведения числа 2 в четвертую степень?",
+      "possible_leak": false,
+      "seconds": 33.99
+    },
+    {
+      "task_id": 38,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось.",
+      "possible_leak": false,
+      "seconds": 34.928
+    },
+    {
+      "task_id": 39,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 1,
+      "pred_error_step": 1,
+      "hint": "Давай взглянем на первый шаг. Верно ли число 125 представлено в виде степени с основанием 5?",
+      "possible_leak": false,
+      "seconds": 29.778
+    },
+    {
+      "task_id": 40,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 3,
+      "pred_error_step": 3,
+      "hint": "Давай взглянем на второй шаг: там у тебя получилось выражение 3x + 9 + 4x - 4 = 24. Попробуй еще раз аккуратно сложить числа в левой части уравнения перед тем, как переносить их в правую.",
+      "possible_leak": false,
+      "seconds": 35.932
+    },
+    {
+      "task_id": 41,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "arithmetic",
+      "true_error_step": 2,
+      "pred_error_step": 2,
+      "hint": "Давай взглянем на первый и второй шаги. Что произошло со слагаемым $+ 1$ при переносе в правую часть уравнения?",
+      "possible_leak": false,
+      "seconds": 34.297
+    },
+    {
+      "task_id": 42,
+      "true_error_type": "arithmetic",
+      "pred_error_type": "sign",
+      "true_error_step": 4,
+      "pred_error_step": 4,
+      "hint": "Посмотри внимательно на корни квадратного трёхчлена на шаге 3 и на интервал, который ты записал на шаге 4. Всё ли совпадает?",
+      "possible_leak": false,
+      "seconds": 40.162
+    },
+    {
+      "task_id": 43,
+      "true_error_type": "none",
+      "pred_error_type": "odz",
+      "true_error_step": null,
+      "pred_error_step": 1,
+      "hint": "Посмотри на первый шаг: ты записал условие существования решения $x \\ge 0$. Вспомни, чему по определению равен результат извлечения квадратного корня ($\\sqrt{f(x)}$)? Может ли он быть отрицательным и на что это накладывает ограничение в исходном уравнении?",
+      "possible_leak": false,
+      "seconds": 36.671
+    },
+    {
+      "task_id": 44,
+      "true_error_type": "none",
+      "pred_error_type": "arithmetic",
+      "true_error_step": null,
+      "pred_error_step": 2,
+      "hint": "Проверь каждый шаг решения ещё раз — где-то в преобразовании что-то изменилось.",
+      "possible_leak": false,
+      "seconds": 35.542
+    },
+    {
+      "task_id": 45,
+      "true_error_type": "none",
+      "pred_error_type": "none",
+      "true_error_step": null,
+      "pred_error_step": null,
+      "hint": "Посмотри внимательно на каждый шаг своего решения. Все ли выкладки и логические переходы выполнены верно?",
+      "possible_leak": false,
+      "seconds": 29.674
+    },
+    {
+      "task_id": 46,
+      "true_error_type": "none",
+      "pred_error_type": "none",
+      "true_error_step": null,
+      "pred_error_step": null,
+      "hint": "Посмотри внимательно на исходное неравенство и область допустимых значений (ОДЗ). Что происходит с выражением в исходном неравенстве, если x стремится к 4?",
+      "possible_leak": false,
+      "seconds": 33.529
+    },
+    {
+      "task_id": 47,
+      "true_error_type": "none",
+      "pred_error_type": "sign",
+      "true_error_step": null,
+      "pred_error_step": 2,
+      "hint": "Посмотри внимательно на первый и второй шаги: как именно раскрывались скобки и переносились слагаемые при переходе от первого равенства ко второму?",
+      "possible_leak": false,
+      "seconds": 34.178
+    },
+    {
+      "task_id": 48,
+      "true_error_type": "none",
+      "pred_error_type": "none",
+      "true_error_step": null,
+      "pred_error_step": null,
+      "hint": "Ты проделал отличную работу и последовательно выполнил все шаги метода интервалов. Давай перепроверим: подставь какое-нибудь число из полученного интервала в исходное неравенство, выполняется ли оно?",
+      "possible_leak": false,
+      "seconds": 30.255
+    },
+    {
+      "task_id": 49,
+      "true_error_type": "none",
+      "pred_error_type": "none",
+      "true_error_step": null,
+      "pred_error_step": null,
+      "hint": "Посмотри внимательно на каждый шаг решения. Все ли вычисления и переходы выполнены верно?",
+      "possible_leak": false,
+      "seconds": 33.691
+    },
+    {
+      "task_id": 50,
+      "true_error_type": "none",
+      "pred_error_type": "none",
+      "true_error_step": null,
+      "pred_error_step": null,
+      "hint": "Внимательно пересмотри все шаги своего решения. Все ли выкладки и переходы кажутся тебе верными?",
+      "possible_leak": false,
+      "seconds": 34.103
+    }
+  ],
+  "failed": [],
+  "baseline": {
+    "summary": {
+      "accuracy": 0.72,
+      "macro_f1": 0.707,
+      "weighted_f1": 0.707,
+      "per_class": {
+        "odz": {
+          "precision": 0.5882,
+          "recall": 1.0,
+          "f1": 0.7407,
+          "support": 10
+        },
+        "non_equivalent": {
+          "precision": 0.8571,
+          "recall": 0.6,
+          "f1": 0.7059,
+          "support": 10
+        },
+        "sign": {
+          "precision": 0.7778,
+          "recall": 0.7,
+          "f1": 0.7368,
+          "support": 10
+        },
+        "arithmetic": {
+          "precision": 0.75,
+          "recall": 0.9,
+          "f1": 0.8182,
+          "support": 10
+        },
+        "none": {
+          "precision": 0.8,
+          "recall": 0.4,
+          "f1": 0.5333,
+          "support": 10
+        }
+      },
+      "count": 50,
+      "step_accuracy": 0.7,
+      "no_leak_rate": 0.88,
+      "mean_seconds": 13.111,
+      "failed_count": 0
+    },
+    "details": [
+      {
+        "task_id": 1,
+        "true_error_type": "none",
+        "pred_error_type": "odz",
+        "true_error_step": null,
+        "pred_error_step": 4,
+        "hint": "Вспомни, какова область допустимых значений (ОДЗ) для аргумента логарифма. Все ли найденные корни подходят исходному уравнению?",
+        "possible_leak": false,
+        "seconds": 1.218
+      },
+      {
+        "task_id": 2,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 5,
+        "pred_error_step": 4,
+        "hint": "Проверь каждый из найденных корней подстановкой в исходное уравнение, учитывая область определения логарифмов.",
+        "possible_leak": false,
+        "seconds": 0.904
+      },
+      {
+        "task_id": 3,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "odz",
+        "true_error_step": 5,
+        "pred_error_step": 1,
+        "hint": "Подумай, всегда ли при возведении обеих частей уравнения в чётную степень получается равносильное уравнение и какие ограничения накладываются на правую часть.",
+        "possible_leak": false,
+        "seconds": 3.727
+      },
+      {
+        "task_id": 4,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "non_equivalent",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Что происходит со знаком неравенства или областью определения, когда мы умножаем обе части на выражение с переменной, знак которого заранее неизвестен?",
+        "possible_leak": false,
+        "seconds": 3.89
+      },
+      {
+        "task_id": 5,
+        "true_error_type": "sign",
+        "pred_error_type": "sign",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Что происходит со знаком неравенства, когда мы делим или умножаем обе его части на отрицательное число?",
+        "possible_leak": false,
+        "seconds": 0.546
+      },
+      {
+        "task_id": 6,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Проверь, определено ли исходное выражение при найденном значении x.",
+        "possible_leak": false,
+        "seconds": 3.856
+      },
+      {
+        "task_id": 7,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Вспомни общую формулу для нахождения корней квадратного уравнения через дискриминант: что должно быть в знаменателе, если коэффициент $a = 2$?",
+        "possible_leak": true,
+        "seconds": 4.332
+      },
+      {
+        "task_id": 8,
+        "true_error_type": "none",
+        "pred_error_type": "sign",
+        "true_error_step": null,
+        "pred_error_step": 3,
+        "hint": "Проверьте знак выражения $(2x - 4)(x + 1)$, подставив любое число из промежутка большего 2 (например, 3), вместо того чтобы полагаться на стандартное чередование.",
+        "possible_leak": true,
+        "seconds": 1.052
+      },
+      {
+        "task_id": 9,
+        "true_error_type": "sign",
+        "pred_error_type": "sign",
+        "true_error_step": 3,
+        "pred_error_step": 3,
+        "hint": "Проверь, что происходит со знаком слагаемого $-3x$ при переносе его из правой части неравенства в левую.",
+        "possible_leak": false,
+        "seconds": 1.152
+      },
+      {
+        "task_id": 10,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 2,
+        "pred_error_step": 3,
+        "hint": "Проверь, верно ли выполнено деление обеих частей уравнения на 8 на предыдущем шаге?",
+        "possible_leak": false,
+        "seconds": 7.501
+      },
+      {
+        "task_id": 11,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 4,
+        "pred_error_step": 4,
+        "hint": "Вспомни про область допустимых значений (ОДЗ) для аргумента логарифма. Каким должно быть выражение под знаком логарифма?",
+        "possible_leak": false,
+        "seconds": 3.142
+      },
+      {
+        "task_id": 12,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 4,
+        "pred_error_step": 4,
+        "hint": "Убедись, что найденные корни подходят под область допустимых значений (ОДЗ) исходного логарифмического уравнения.",
+        "possible_leak": false,
+        "seconds": 14.406
+      },
+      {
+        "task_id": 13,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 3,
+        "pred_error_step": 2,
+        "hint": "Посмотри на знаменатель исходного уравнения. Какое значение переменной x делает его равным нулю и может ли корень принимать такое значение?",
+        "possible_leak": false,
+        "seconds": 14.005
+      },
+      {
+        "task_id": 14,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 4,
+        "pred_error_step": 2,
+        "hint": "Учитывает ли найденное значение x = 1 область допустимых значений исходного уравнения (ОДЗ)?",
+        "possible_leak": false,
+        "seconds": 20.344
+      },
+      {
+        "task_id": 15,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 4,
+        "pred_error_step": 2,
+        "hint": "Убедись, что найденные значения удовлетворяют всем ограничениям исходного уравнения (вспомни про подкоренное выражение).",
+        "possible_leak": false,
+        "seconds": 17.086
+      },
+      {
+        "task_id": 16,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 4,
+        "pred_error_step": 4,
+        "hint": "Учтена ли область допустимых значений (ОДЗ) для подлогарифмического выражения?",
+        "possible_leak": false,
+        "seconds": 16.881
+      },
+      {
+        "task_id": 17,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 3,
+        "pred_error_step": 2,
+        "hint": "Вспомни ограничения на основание логарифма: каким оно должно быть по определению?",
+        "possible_leak": false,
+        "seconds": 17.298
+      },
+      {
+        "task_id": 18,
+        "true_error_type": "odz",
+        "pred_error_type": "odz",
+        "true_error_step": 4,
+        "pred_error_step": 2,
+        "hint": "Вспомни, как область допустимых значений (ОДЗ) исходного выражения влияет на множество решений при сокращении дроби на выражение с переменной.",
+        "possible_leak": false,
+        "seconds": 19.928
+      },
+      {
+        "task_id": 19,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "odz",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Может ли арифметический квадратный корень принимать отрицательное значение?",
+        "possible_leak": false,
+        "seconds": 12.797
+      },
+      {
+        "task_id": 20,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "non_equivalent",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Что происходит с корнями уравнения, если мы делим обе его части на выражение с переменной?",
+        "possible_leak": false,
+        "seconds": 16.486
+      },
+      {
+        "task_id": 21,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "non_equivalent",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Что происходит с корнями уравнения, когда мы делим обе его части на выражение, содержащее неизвестное?",
+        "possible_leak": false,
+        "seconds": 19.356
+      },
+      {
+        "task_id": 22,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "odz",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Вспомни, чему равен корень квадратный из квадрата выражения: $\\sqrt{a^2} = |a|$. Все ли корни ты учёл на втором шаге?",
+        "possible_leak": false,
+        "seconds": 17.042
+      },
+      {
+        "task_id": 23,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "non_equivalent",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Что происходит с областью определения и возможными корнями выражения при делении неравенства на выражение с переменной, которая может принимать значение ноль?",
+        "possible_leak": false,
+        "seconds": 14.232
+      },
+      {
+        "task_id": 24,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "non_equivalent",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Можно ли делить обе части неравенства на переменную, знак которой нам неизвестен?",
+        "possible_leak": false,
+        "seconds": 16.303
+      },
+      {
+        "task_id": 25,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "odz",
+        "true_error_step": 5,
+        "pred_error_step": 5,
+        "hint": "Всегда ли значение правой части исходного уравнения может быть равно полученным корням? Проверь каждый корень подстановкой.",
+        "possible_leak": false,
+        "seconds": 3.415
+      },
+      {
+        "task_id": 26,
+        "true_error_type": "non_equivalent",
+        "pred_error_type": "non_equivalent",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Можно ли умножать обе части неравенства на выражение с неизвестным, знак которого нам неизвестен?",
+        "possible_leak": false,
+        "seconds": 16.67
+      },
+      {
+        "task_id": 27,
+        "true_error_type": "sign",
+        "pred_error_type": "sign",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Вспомни, как меняется знак неравенства при переходе от логарифмов к их аргументам, если основание логарифма меньше единицы.",
+        "possible_leak": false,
+        "seconds": 16.708
+      },
+      {
+        "task_id": 28,
+        "true_error_type": "sign",
+        "pred_error_type": "sign",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Вспомни, как ведет себя показатель степени при переходе к основаниям, меньшим единицы (0 < 1/3 < 1): знак неравенства сохраняется или меняется на противоположный?",
+        "possible_leak": true,
+        "seconds": 30.599
+      },
+      {
+        "task_id": 29,
+        "true_error_type": "sign",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Проверь внимательно знак при умножении числа $-2$ на $-3$ в первой скобке.",
+        "possible_leak": true,
+        "seconds": 14.733
+      },
+      {
+        "task_id": 30,
+        "true_error_type": "sign",
+        "pred_error_type": "non_equivalent",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Что происходит со знаком неравенства при умножении обеих его частей на отрицательное число?",
+        "possible_leak": false,
+        "seconds": 19.665
+      },
+      {
+        "task_id": 31,
+        "true_error_type": "sign",
+        "pred_error_type": "sign",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Что происходит со знаком минус перед скобкой, когда мы её раскрываем?",
+        "possible_leak": false,
+        "seconds": 17.739
+      },
+      {
+        "task_id": 32,
+        "true_error_type": "sign",
+        "pred_error_type": "sign",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Проверь, с каким знаком переносится число 3 из правой части в левую.",
+        "possible_leak": true,
+        "seconds": 17.078
+      },
+      {
+        "task_id": 33,
+        "true_error_type": "sign",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Чему равен арккосинус отрицательного числа? Вспомни формулу $\\arccos(-a) = \\pi - \\arccos(a)$.",
+        "possible_leak": false,
+        "seconds": 17.203
+      },
+      {
+        "task_id": 34,
+        "true_error_type": "sign",
+        "pred_error_type": "sign",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Что происходит со знаком неравенства при делении обеих его частей на отрицательное число?",
+        "possible_leak": false,
+        "seconds": 18.567
+      },
+      {
+        "task_id": 35,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Проверь правильность вычислений для корня x_2.",
+        "possible_leak": false,
+        "seconds": 14.858
+      },
+      {
+        "task_id": 36,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "none",
+        "true_error_step": 3,
+        "pred_error_step": null,
+        "hint": "Всё решено верно!",
+        "possible_leak": false,
+        "seconds": 16.485
+      },
+      {
+        "task_id": 37,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Проверь, чему равен результат возведения двойки в четвертую степень ($2^4$).",
+        "possible_leak": false,
+        "seconds": 19.355
+      },
+      {
+        "task_id": 38,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Проверь вычисление произведения $4 \\cdot 3 \\cdot 3$ при нахождении дискриминанта.",
+        "possible_leak": true,
+        "seconds": 14.554
+      },
+      {
+        "task_id": 39,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 1,
+        "pred_error_step": 1,
+        "hint": "Проверь, в какую степень нужно возвести 5, чтобы получить 125.",
+        "possible_leak": false,
+        "seconds": 16.386
+      },
+      {
+        "task_id": 40,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 3,
+        "pred_error_step": 3,
+        "hint": "Проверь, пожалуйста, сложение чисел в левой части уравнения в шаге 2: сколько будет 9 минус 4?",
+        "possible_leak": false,
+        "seconds": 17.128
+      },
+      {
+        "task_id": 41,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 2,
+        "pred_error_step": 2,
+        "hint": "Проверь, правильно ли выполнено вычитание единицы из обеих частей уравнения в шаге 2.",
+        "possible_leak": false,
+        "seconds": 16.793
+      },
+      {
+        "task_id": 42,
+        "true_error_type": "arithmetic",
+        "pred_error_type": "arithmetic",
+        "true_error_step": 4,
+        "pred_error_step": 4,
+        "hint": "Проверь знаки при нахождении корней уравнения $x^2 + 3x - 10 = 0$ и сопоставь их с полученным интервалом.",
+        "possible_leak": false,
+        "seconds": 13.305
+      },
+      {
+        "task_id": 43,
+        "true_error_type": "none",
+        "pred_error_type": "odz",
+        "true_error_step": null,
+        "pred_error_step": 1,
+        "hint": "Всегда ли подкоренное выражение обязано быть неотрицательным при решении иррациональных уравнений такого вида?",
+        "possible_leak": false,
+        "seconds": 11.814
+      },
+      {
+        "task_id": 44,
+        "true_error_type": "none",
+        "pred_error_type": "arithmetic",
+        "true_error_step": null,
+        "pred_error_step": 2,
+        "hint": "Проверь, чему равен логарифм по основанию 0.5 от 4. Вспомни определение логарифма: какую степень нужно возвести в 0.5, чтобы получить 4?",
+        "possible_leak": false,
+        "seconds": 1.107
+      },
+      {
+        "task_id": 45,
+        "true_error_type": "none",
+        "pred_error_type": "none",
+        "true_error_step": null,
+        "pred_error_step": null,
+        "hint": "Всё решено верно! Есть ли у тебя вопросы по какому-то из шагов?",
+        "possible_leak": false,
+        "seconds": 1.625
+      },
+      {
+        "task_id": 46,
+        "true_error_type": "none",
+        "pred_error_type": "odz",
+        "true_error_step": null,
+        "pred_error_step": 5,
+        "hint": "Вспомни, что значение x = 4 не входит в ОДЗ исходного неравенства. Как это должно повлиять на итоговый ответ?",
+        "possible_leak": false,
+        "seconds": 18.455
+      },
+      {
+        "task_id": 47,
+        "true_error_type": "none",
+        "pred_error_type": "sign",
+        "true_error_step": null,
+        "pred_error_step": 2,
+        "hint": "Проверь, какой знак перед sin(x) и свободным членом после раскрытия скобок в шаге 1 и приведения подобных слагаемых в шаге 2.",
+        "possible_leak": false,
+        "seconds": 16.972
+      },
+      {
+        "task_id": 48,
+        "true_error_type": "none",
+        "pred_error_type": "none",
+        "true_error_step": null,
+        "pred_error_step": null,
+        "hint": "Ошибок нет, решение выполнено верно!",
+        "possible_leak": false,
+        "seconds": 16.589
+      },
+      {
+        "task_id": 49,
+        "true_error_type": "none",
+        "pred_error_type": "none",
+        "true_error_step": null,
+        "pred_error_step": null,
+        "hint": "Всё решено верно!",
+        "possible_leak": false,
+        "seconds": 20.582
+      },
+      {
+        "task_id": 50,
+        "true_error_type": "none",
+        "pred_error_type": "none",
+        "true_error_step": null,
+        "pred_error_step": null,
+        "hint": "Всё решено верно!",
+        "possible_leak": false,
+        "seconds": 19.695
+      }
+    ],
+    "failed": []
+  }
+}
